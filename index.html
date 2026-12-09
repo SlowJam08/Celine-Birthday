@@ -9,9 +9,11 @@
 <link rel="stylesheet" href="css/celebration.css">
 <script src="js/main.js" defer></script>
 <script src="js/celebration.js" defer></script>
+<link rel="stylesheet" href="css/world.css">
+<script src="js/world.js" defer></script>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div><div class="garden" aria-hidden="true"></div>
 <div class="shell">
 <header><a class="brand" href="#home">♥ CELINE'S WORLD</a><button id="music-toggle" class="music-toggle" aria-pressed="false">♫ Music: off</button></header>
 <main>
@@ -35,7 +37,7 @@
 <a href="#memories"><span>▧</span><strong>Our memories</strong><small>03 / Little moments</small></a>
 <a href="#reasons"><span>♥</span><strong>Just because</strong><small>04 / Kind words</small></a>
 <a href="#surprise"><span>◆</span><strong>Secret surprise</strong><small>05 / Mystery gift</small></a>
-</nav>
+</nav><div class="discoveries"><span id="discovery-count" aria-live="polite">Secret stars: 0 / 3</span><button class="secret-star" data-secret="0" aria-label="Discover a hidden star">✦</button></div>
 </section>
 <section id="card" class="page inner" hidden>
 <p class="eyebrow">01 / SPECIAL DELIVERY</p><h2>You've got a letter.</h2>
@@ -44,10 +46,10 @@
 <button type="button" id="skip-letter" class="action">Read letter now</button><button class="action" id="replay-letter">Replay envelope</button><a class="back" href="#home">← Back to your world</a>
 </section>
 <section id="wish" class="page inner" hidden><p class="eyebrow">02 / A LITTLE MAGIC</p><h2>Make a wish.</h2><div class="wish-art" aria-hidden="true">🕯</div><p id="wish-text">Close your eyes and think of something wonderful.</p><button class="action" id="wish-button">Blow out the candle</button><a class="back" href="#home">← Back to your world</a></section>
-<section id="memories" class="page inner" hidden><p class="eyebrow">03 / MOMENTS WORTH KEEPING</p><h2>Our memories.</h2><div class="memory-grid"><div class="polaroid"><div>✦</div>Little adventures</div><div class="polaroid"><div>♥</div>Favourite moments</div><div class="polaroid"><div>☾</div>More to come</div></div><p>Here's to the memories we've made and all those still ahead.</p><a class="back" href="#home">← Back to your world</a></section>
-<section id="reasons" class="page inner" hidden><p class="eyebrow">04 / JUST BECAUSE</p><h2>A little reminder.</h2><div class="big-heart" aria-hidden="true">♥</div><p id="reason-text" aria-live="polite">You deserve to feel celebrated today.</p><button class="action" id="reason-button">Another reason →</button><a class="back" href="#home">← Back to your world</a></section>
-<section id="surprise" class="page inner" hidden><p class="eyebrow">05 / SECRET LEVEL</p><h2>A little surprise.</h2><div class="gift" aria-hidden="true">◆</div><p id="surprise-text" aria-live="polite">Something special is waiting inside.</p><button class="action" id="surprise-button">Open your gift</button><div class="arcade"><p class="eyebrow">BONUS GAME / HEART COLLECTOR</p><p>Catch 30 hearts before time runs out. Use arrow keys, mouse or touch.</p><div class="game-stats"><span id="score">Hearts: 0/30</span><span id="clock">30s</span></div><canvas id="heart-game" width="480" height="300" aria-label="Heart collector game"></canvas><p id="game-result" role="status">Ready, player 30?</p><button class="action" id="game-start">Start game</button></div><a class="back" href="#home">← Back to your world</a></section>
+<section id="memories" class="page inner" hidden><p class="eyebrow">03 / MOMENTS WORTH KEEPING</p><h2>Our memories.</h2><div class="memory-grid" id="photo-gallery"></div><p class="gallery-note">A few little moments, kept forever.</p><dialog id="photo-viewer"><button class="viewer-close" aria-label="Close photo">×</button><div id="viewer-art"></div><h3 id="viewer-caption"></h3><div class="viewer-nav"><button id="photo-prev">← Previous</button><button id="photo-next">Next →</button></div></dialog><p>Here's to the memories we've made and all those still ahead.</p><a class="back" href="#home">← Back to your world</a></section>
+<section id="reasons" class="page inner" hidden><p class="eyebrow">04 / JUST BECAUSE</p><h2>A little reminder.</h2><div class="big-heart" aria-hidden="true">♥</div><p id="reason-text" aria-live="polite">You deserve to feel celebrated today.</p><button class="action" id="reason-button">Another reason →</button><button class="secret-star" data-secret="1" aria-label="Discover another hidden star">✦</button><a class="back" href="#home">← Back to your world</a></section>
+<section id="surprise" class="page inner" hidden><p class="eyebrow">05 / SECRET LEVEL</p><h2>A little surprise.</h2><div class="gift" aria-hidden="true">◆</div><p id="surprise-text" aria-live="polite">Something special is waiting inside.</p><button class="action" id="surprise-button">Open your gift</button><button class="action" id="finale-button">Celebrate 30!</button><button class="secret-star" data-secret="2" aria-label="Discover the final hidden star">✦</button><div class="arcade"><p class="eyebrow">BONUS GAME / HEART COLLECTOR</p><p>Catch 30 hearts before time runs out. Use arrow keys, mouse or touch.</p><div class="game-stats"><span id="score">Hearts: 0/30</span><span id="clock">30s</span></div><canvas id="heart-game" width="480" height="300" aria-label="Heart collector game"></canvas><p id="game-result" role="status">Ready, player 30?</p><button class="action" id="game-start">Start game</button></div><a class="back" href="#home">← Back to your world</a></section>
 </main><footer>MADE WITH ♥ &nbsp; / &nbsp; ESPECIALLY FOR CELINE</footer>
 </div>
 <div id="effects" aria-hidden="true"></div>
-</body></html>
+<dialog id="secret-dialog"><p class="eyebrow">SECRET FOUND</p><h2 id="secret-title"></h2><p id="secret-message"></p><button class="action" id="secret-close">Keep exploring</button></dialog><dialog id="finale"><canvas id="fireworks" aria-hidden="true"></canvas><div class="finale-content"><p class="eyebrow">✦ CHAPTER 30 ✦</p><h2>Happy birthday,<br><span>Celine!</span></h2><p>Here’s to a whole new decade of wonderful things.</p><button class="action" id="finale-close">Back to your world</button></div></dialog></body></html>
