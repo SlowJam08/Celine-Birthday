@@ -12,9 +12,13 @@
 <link rel="stylesheet" href="css/world.css">
 <script src="js/world.js" defer></script>
 <link rel="stylesheet" href="css/cinema.css">
+<link rel="stylesheet" href="css/chapters.css">
 <script src="js/cinema.js" defer></script>
+<script src="js/chapters.js" defer></script>
 </head>
-<body>
+<body data-scene="home">
+<div id="intro" class="intro" role="region" aria-label="Welcome to Celine's birthday world"><div class="intro-inner"><p class="intro-kicker">✦ A SPECIAL ADVENTURE ✦</p><h2 class="intro-title">HAPPY BIRTHDAY<span>CELINE</span></h2><p id="intro-story" class="intro-copy">The next chapter is ready. One little world, made just for you.</p><div class="level-up" aria-label="Level up from 29 to 30"><div class="level level-old"><small>LEVEL</small><strong>29</strong></div><span class="level-arrow" aria-hidden="true">➜</span><div class="level level-new"><small>LEVEL</small><strong>30</strong></div></div><button type="button" id="enter-world" class="action intro-enter">▶ ENTER CELINE'S WORLD</button><p class="intro-hint">PRESS START · YOUR ADVENTURE AWAITS</p></div></div>
+<div class="scene-atmosphere" aria-hidden="true"></div>
 <div class="sky" aria-hidden="true"></div><div class="landscape" aria-hidden="true"></div><div class="garden" aria-hidden="true"></div><div class="petals" aria-hidden="true"></div>
 <div class="shell">
 <header><a class="brand" href="#home">♥ CELINE'S WORLD</a><button id="music-toggle" class="music-toggle" aria-pressed="false">♫ Music: off</button></header>
