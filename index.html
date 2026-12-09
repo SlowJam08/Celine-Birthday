@@ -6,12 +6,14 @@
 <meta name="theme-color" content="#10070b">
 <title>Happy Birthday, Celine!</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/celebration.css">
 <script src="js/main.js" defer></script>
+<script src="js/celebration.js" defer></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
 <div class="shell">
-<header><a class="brand" href="#home">♥ CELINE'S WORLD</a><span class="edition">BIRTHDAY EDITION / 01</span></header>
+<header><a class="brand" href="#home">♥ CELINE'S WORLD</a><button id="music-toggle" class="music-toggle" aria-pressed="false">♫ Music: off</button></header>
 <main>
 <section id="home" class="page hero">
 <p class="eyebrow">✦ &nbsp; TODAY IS YOUR DAY &nbsp; ✦</p>
@@ -26,7 +28,7 @@
 <g class="flame"><path fill="#ff803d" d="M23 1h2v1h1v3h-1v2h-2V6h-1V3h1z"/><path fill="#fff0a1" d="M23 4h2v3h-2z"/></g>
 <path fill="#f8a6b6" d="M3 12h1v5H3zM1 14h5v1H1zM41 7h1v5h-1zM39 9h5v1h-5zM44 22h1v2h-1z"/>
 </svg><div class="cake-shadow"></div></div>
-<p class="tagline">A little world, made just for you.</p>
+<p class="tagline">A little world, made just for you.</p><div class="level-badge">✦ LEVEL 30 UNLOCKED ✦</div>
 <nav class="menu" aria-label="Birthday surprises">
 <a href="#card"><span>✉</span><strong>Your card</strong><small>01 / A letter</small></a>
 <a href="#wish"><span>✦</span><strong>Make a wish</strong><small>02 / A candle</small></a>
@@ -38,13 +40,13 @@
 <section id="card" class="page inner" hidden>
 <p class="eyebrow">01 / SPECIAL DELIVERY</p><h2>You've got a letter.</h2>
 <div class="envelope-scene" aria-hidden="true"><div class="envelope"><div class="envelope-back"></div><div class="paper"><span>For Celine</span><b>♥</b><i></i><i></i><i></i></div><div class="flap"></div><div class="envelope-front"></div><div class="seal">♥</div></div></div>
-<article class="letter" tabindex="-1" hidden><p class="eyebrow">A LETTER FOR YOU</p><h3>Dear Celine,</h3><p>Happy birthday! I hope today brings you plenty of reasons to smile and reminds you how much you mean to the people lucky enough to know you.</p><p>This little world was made especially for you. I hope you enjoy every moment of it.</p><p class="signature">Happy birthday, Celine. ♥</p></article>
-<button type="button" id="skip-letter" class="action">Read letter now</button><a class="back" href="#home">← Back to your world</a>
+<article class="letter" tabindex="-1" hidden><p class="eyebrow">CHAPTER 30 / A LETTER FOR YOU</p><h3>Dear Celine,</h3><p>Happy 30th birthday! I hope you know how much you mean to me, not just today, but on all the ordinary days in between. Having you in my life is something I am genuinely grateful for.</p><p>As you begin this next chapter, I hope it brings you happiness, new adventures, and more moments that make you laugh until your cheeks hurt. I hope you never forget how much you deserve to be celebrated.</p><p class="signature">Here’s to thirty, and everything wonderful still to come. ♥</p></article>
+<button type="button" id="skip-letter" class="action">Read letter now</button><button class="action" id="replay-letter">Replay envelope</button><a class="back" href="#home">← Back to your world</a>
 </section>
 <section id="wish" class="page inner" hidden><p class="eyebrow">02 / A LITTLE MAGIC</p><h2>Make a wish.</h2><div class="wish-art" aria-hidden="true">🕯</div><p id="wish-text">Close your eyes and think of something wonderful.</p><button class="action" id="wish-button">Blow out the candle</button><a class="back" href="#home">← Back to your world</a></section>
 <section id="memories" class="page inner" hidden><p class="eyebrow">03 / MOMENTS WORTH KEEPING</p><h2>Our memories.</h2><div class="memory-grid"><div class="polaroid"><div>✦</div>Little adventures</div><div class="polaroid"><div>♥</div>Favourite moments</div><div class="polaroid"><div>☾</div>More to come</div></div><p>Here's to the memories we've made and all those still ahead.</p><a class="back" href="#home">← Back to your world</a></section>
 <section id="reasons" class="page inner" hidden><p class="eyebrow">04 / JUST BECAUSE</p><h2>A little reminder.</h2><div class="big-heart" aria-hidden="true">♥</div><p id="reason-text" aria-live="polite">You deserve to feel celebrated today.</p><button class="action" id="reason-button">Another reason →</button><a class="back" href="#home">← Back to your world</a></section>
-<section id="surprise" class="page inner" hidden><p class="eyebrow">05 / SECRET LEVEL</p><h2>A little surprise.</h2><div class="gift" aria-hidden="true">◆</div><p id="surprise-text" aria-live="polite">Something special is waiting inside.</p><button class="action" id="surprise-button">Open your gift</button><a class="back" href="#home">← Back to your world</a></section>
+<section id="surprise" class="page inner" hidden><p class="eyebrow">05 / SECRET LEVEL</p><h2>A little surprise.</h2><div class="gift" aria-hidden="true">◆</div><p id="surprise-text" aria-live="polite">Something special is waiting inside.</p><button class="action" id="surprise-button">Open your gift</button><div class="arcade"><p class="eyebrow">BONUS GAME / HEART COLLECTOR</p><p>Catch 30 hearts before time runs out. Use arrow keys, mouse or touch.</p><div class="game-stats"><span id="score">Hearts: 0/30</span><span id="clock">30s</span></div><canvas id="heart-game" width="480" height="300" aria-label="Heart collector game"></canvas><p id="game-result" role="status">Ready, player 30?</p><button class="action" id="game-start">Start game</button></div><a class="back" href="#home">← Back to your world</a></section>
 </main><footer>MADE WITH ♥ &nbsp; / &nbsp; ESPECIALLY FOR CELINE</footer>
 </div>
 <div id="effects" aria-hidden="true"></div>
