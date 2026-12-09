@@ -13,3 +13,6 @@ Photos and personal text remain placeholders until approved. Do not publish befo
 
 ## Manual acceptance
 On desktop (1920×1080) and mobile portrait, test the opening and level-up, return navigation, refresh and deep linking, all five environments, reduced-motion mode, slow envelope reveal from hover and button, replay, wish, gallery viewer, collectibles, chest, mini-game and finale. No build step or CI is configured.
+
+## Patch 06 — Final personalisation
+Approved letter (WIS), personalised appreciation messages, three album asset paths and two selectable arcade games. Image files must be present at assets/friendship.jpg, assets/baby-mark.jpg and assets/tiny-paws.jpg before publishing. Test both arcade games, gallery and full letter before launch.

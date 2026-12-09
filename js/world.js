@@ -6,7 +6,7 @@ const rose='<svg viewBox="0 0 64 92" shape-rendering="crispEdges"><path fill="#3
 garden.innerHTML=rose+rose;
 for(let i=0;i<3;i++){const el=document.createElement('i');el.className='shooting-star';el.style.left=12+i*25+'%';el.style.top=8+i*12+'%';el.style.animationDelay=-i*2.7+'s';garden.append(el)}
 // Replace these entries with supplied, approved photographs and captions.
-const photos=[{caption:'Little adventures',symbol:'✦',src:''},{caption:'Favourite moments',symbol:'♥',src:''},{caption:'More to come',symbol:'☾',src:''}];
+const photos=[{caption:'Player Two — Four years and counting',symbol:'♥',src:'assets/friendship.jpg'},{caption:'Baby Mark — Level 1',symbol:'✦',src:'assets/baby-mark.jpg'},{caption:'Tiny paws, big personality',symbol:'☾',src:'assets/tiny-paws.jpg'}];
 const gallery=document.querySelector('#photo-gallery'),viewer=document.querySelector('#photo-viewer');let photoIndex=0;
 function artwork(p){const el=document.createElement('div');el.className='photo-art';if(p.src){const img=document.createElement('img');img.src=p.src;img.alt=p.caption;img.addEventListener('error',()=>{img.remove();el.textContent=p.symbol});el.append(img)}else el.textContent=p.symbol;return el}
 function showPhoto(i){photoIndex=(i+photos.length)%photos.length;const p=photos[photoIndex];document.querySelector('#viewer-art').replaceChildren(artwork(p));document.querySelector('#viewer-caption').textContent=p.caption;if(!viewer.open)viewer.showModal()}
